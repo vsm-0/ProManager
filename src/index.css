@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Poppins", ui-monospace, SFMono-Regular, monospace;
+  --color-charcoal: #1A1A1A;
+  --color-action: #FF4500;
+  --color-action-hover: #E63E00;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased text-charcoal bg-white selection:bg-orange-100 selection:text-orange-900;
+  }
+}
+
+@layer components {
+  .font-title {
+    font-family: var(--font-title);
+  }
+  .markdown-body {
+    @apply space-y-4 font-sans;
+  }
+  .markdown-body h1 {
+    @apply text-3xl font-black mb-6 border-b pb-2 font-title;
+  }
+  .markdown-body h2 {
+    @apply text-xl font-bold mt-8 mb-4 flex items-center gap-2 font-title;
+  }
+  .markdown-body h2::before {
+    content: "•";
+    @apply text-action;
+  }
+  .markdown-body p {
+    @apply text-sm text-gray-600 leading-relaxed font-sans;
+  }
+  .markdown-body ul {
+    @apply list-disc list-outside pl-5 space-y-2 text-sm text-gray-600 font-sans;
+  }
+  .markdown-body li {
+    @apply pl-1;
+  }
+}
